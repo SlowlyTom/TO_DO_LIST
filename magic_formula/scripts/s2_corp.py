@@ -13,5 +13,5 @@ print('mapped',len(codes),'of',len(pr))
 def f(c):
     d=api('company.json',corp_code=m[c])
     return c,dict(corp_code=m[c],induty=d.get('induty_code'),acc_mt=d.get('acc_mt'),corp_name=d.get('corp_name'),cls=d.get('corp_cls'))
-with ThreadPoolExecutor(6) as ex: res=dict(ex.map(f,codes))
+with ThreadPoolExecutor(8) as ex: res=dict(ex.map(f,codes))
 json.dump(res,open('corp.json','w'),ensure_ascii=False)

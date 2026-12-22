@@ -4,7 +4,7 @@ from openpyxl.styles import Font,PatternFill,Alignment,Border,Side
 from openpyxl.utils import get_column_letter
 D=json.load(open('calc.json')); rows=D['rows']
 SECT=['전기·전자','통신','에너지','바이오·제약']
-ASOF='2026-11-13(금) 종가'
+ASOF='2026-12-22(화) 종가'
 eok=lambda x:round(x/1e8)
 HF=PatternFill('solid',fgColor='1F3864'); HFont=Font(bold=True,color='FFFFFF'); TF=Font(bold=True,size=13,color='1F3864')
 AF=PatternFill('solid',fgColor='EEF3FA'); thin=Side(style='thin',color='BFBFBF')
@@ -77,12 +77,12 @@ sheet('4_넷넷주',[('순위',lambda r:r['_rk']),('종목명',lambda r:r['name'
    ('TTM영업이익(억)',lambda r:eok(r['ebit']),'#,##0')]+tail,B,'넷넷 = 순유동자산(유동자산−총부채) > 시가총액. 적자 기업 포함(영업이익 열 참고). 그레이엄 기준 매수선은 시총/NCAV ≤ 66.7%.')
 ws=wb.create_sheet('기준·방법')
 for l in [['항목','내용'],['주가·시총','네이버증권 '+ASOF+', 보통주 시총'],['재무','DART OpenAPI 전체재무제표(연결 우선, 없으면 별도)'],
-  ['TTM 영업이익','FY2025 + 2026 누적(3Q 또는 2Q) − 2025 동기 누적'],['재무상태표','2026.09.30(3Q 공시분) / 미공시 시 2026.06.30(2Q) — "재무기준" 열 참조'],
+  ['TTM 영업이익','FY2025 + 2026 누적(3Q 또는 2Q) − 2025 동기 누적'],['재무상태표','2026.09.30(3Q) / 미공시 시 2026.06.30(2Q) — "재무기준" 열 참조'],
   ['섹터(KSIC)','전기·전자: 26·28(통신장비 제외, 삼성전자·LG전자 포함) / 통신: 61 통신서비스 + 264 통신·방송장비 / 에너지: 35 전기·가스 + 19 석유정제 / 바이오·제약: 21 의약품 + 701 연구개발'],
   ['제외','금융·지주(홀딩스·지주·스팩), 12월 결산 외, 영업이익(TTM) ≤ 0, 데이터 누락'],
-  ['한계','3분기 보고서 마감(11/16) 직전이라 일부는 2Q 기준. 차입금·현금은 계정명 매칭이라 개별 오차 가능 → 투자 전 공시 원문 확인 필요'],
+  ['한계','3분기 보고서 반영 완료(미제출 시 2Q 대체). 차입금·현금은 계정명 매칭이라 개별 오차 가능 → 투자 전 공시 원문 확인 필요'],
   ['제외 종목 수',str(len(D['skip']))]]:
     ws.append(l)
 ws.column_dimensions['A'].width=16; ws.column_dimensions['B'].width=110
 for x in ws[1]: x.fill=HF; x.font=HFont
-wb.save('마법공식_4개섹터_20261113.xlsx'); print('saved')
+wb.save('마법공식_4개섹터_20261222.xlsx'); print('saved')

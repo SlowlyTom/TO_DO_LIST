@@ -20,7 +20,7 @@ def f(k):
     return k
 targets=[k for k,v in c.items() if sector(v['induty'],p[k]['name']) and v['acc_mt']=='12']
 print(len(targets),flush=True)
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(8) as ex:
     for i,_ in enumerate(ex.map(f,targets)):
         if i%100==0: print(i,flush=True)
 print('done')
